@@ -1,0 +1,40 @@
+<!-- Generated from main:wiki/ by tools/sync_github_wiki.py. -->
+# Jev 的研究目标、算法与结论
+
+给定一段语音和业务方写下的语义规约，Jev 估计该规约是否成立。研究的价值在于：更换规约可以适配任务；保留同一组规约，应用也可以独立决定哪些结果自动接收。这需要模型既能**在一条录音内比较候选**，也能**在不同录音之间给出有用的分数**。
+
+## 从一段录音到一个业务决策
+
+银行服务中，“卡不能支付，我想恢复使用”和“我想阻止这张卡继续支付”共享关键词，动作方向却相反。语义规约写出成员判据及邻类分界，例句从获准的 TRAIN 抽取；模型推理只读冻结规约并直接听音频。把“恢复”与“阻止”写清楚，有机会改变选中的意图；保持规约不变而提高接收门槛，只改变是否转交。[真实规约与 TRAIN 证据](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-212-HOLDOUT) · [术语定义](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/semantic-specification)
+
+对录音 $x$ 和规约 $c$，共享头输出成员分数 $s(x,c)=\sigma(z(x,c))$，各规约分数不要求和为 1。判断分数好不好，需要区分三个问题：
+
+| 问题 | 检验对象 | 可用证据 |
+| --- | --- | --- |
+| 哪个候选最符合录音（Choice）？ | 同一录音内，最高分候选是否正确 | Top-1 macro-F1、准确率 |
+| 给定规约成立的分数能否按概率解释（成员 Select）？ | 在指定人口和采样口径下，预测分数与实际成员频率是否吻合 | 固定分箱的分数与命中频率、Brier/NLL，辅以正负两侧误差 |
+| Harness 该不该接收最高分候选？ | 只观察每条录音的赢家，在给定接收比例下会接受多少错误 | 覆盖率、接受中的错误率、误接与转交的实际数量 |
+
+把所有分数平方不会改变最高分候选，却会把 0.9 变为 0.81。即使在全部“规约—录音”对上验证过概率刻度，挑出每条录音的赢家后也改变了人口，需要另验其可信度。对全部赢家分数做同一个严格递增变换，还会保留录音之间的次序：在接收条数和并列规则相同时，接受集合不变。这给“接收能力提升”提供了一个可证伪的对照。
+
+当前采用[单阶段的 16 配对训练目标](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/anchor-partial-order)。下文的两阶段结果保留原端点与评测人口。
+
+## 历史两阶段各自提供什么
+
+**Stage1 学出初始排序和成员分数。** 固定录音比较正确与混淆规约，固定规约比较同类与异类录音，再用语音表示的局部对比学习语义相似性。异类录音在锚点的对比组中可以是负例，配上它自身的正确规约仍是成员正例。对比温度属于训练，部署逐规约独立打分。[Stage1 训练契约](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/experiments/stage1-positive-select-214.md)
+
+排序损失只关心谁高。概率间隔与分侧 Brier 进一步约束分值；Brier 单项的总体最优解对应**其计权人口**的条件成员概率，难负例采样、正负等权及其他损失都会影响最终读数。同规约正例分差损失鼓励对无关说话差异保持稳定；同一意图的清晰录音和关键动词被遮盖的录音，证据强度仍可能不同。验收应同时观察有等价依据的录音对、较弱一侧的分数以及跨越类别边界时的区分性。[配对检验](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-214-results)
+
+**Stage2 联合优化菜单排序、独立成员分数和规约条款的作用。** 本轮 Stage1 对全量源 TRAIN 打分，按 8:2 构建难例与简单回放。完整菜单的相对份额用于排序；真卡、最强错卡和同规约正录音的独立概率用于 Select。只在有依据的混淆边界上增删条款，固定同一错录音对照带与不带条款的分数，并用该规约的真实成员检验编辑后是否仍能真收。模型对五项业务信用的剩余缺口直接求导，每个真实宏批联合更新。部署阈值在源 TRAIN 拟合，按相同接收预算检验 Harness 收益。[历史两阶段公式、适用条件与实现](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/two-stage-business-credit)
+
+## 研究路线已验证的能力
+
+| 研究问题 | 已审核的观察 | 能推出的结论 |
+| --- | --- | --- |
+| 固定模型，更清楚地描述业务边界有没有用？ | [MINDS 固定权重配对](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-212-HOLDOUT)：用目标 TRAIN 的 4,898 条录音对应的标注归纳规约，同一留出 3,270 条上 579 条错转对、99 条对转错，macro-F1 从 59.91% 到 73.69%（差值 95% 区间 +12.47 至 +15.17 个百分点）。 | 可以靠配置改善对**既有类别**的判决。它用到了目标 TRAIN，且留出来自历史分析过的人口；没有验证业务改变真值定义后模型能否同步改判。 |
+| 同一套评分接口能否换判决任务？ | [同一两阶段端点的跨任务评测](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-211#%E6%9C%AB%E7%82%B9%E8%AF%84%E6%B5%8B%E6%81%A2%E5%A4%8D%E4%B8%8E%E7%BB%93%E6%9E%9C)：SLURP 意图训练后，同一权重在 SIB-FLEURS 英语话题 320 条上达到 75.86% macro-F1，在 MMSU 历史 98 题词义面板达到 89.80% 准确率。 | 两项不同监督下的迁移成立。MINDS 属于同任务跨数据集；这些读数没有剥离预训练基座的贡献。 |
+| 接收决策的收益能否独立于 Top-1 读出来？ | [同起点的路由对照](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-206)：源 TRAIN 分别定阈值；SLURP clean TEST 的正确接收 10,806 → 11,040，错误接收 1,738 → 1,737，转交 447 → 214。Top-1 macro-F1 增量的配对区间含零。 | 源域该工作点少转交 233 条，误接总数基本不变；尚不能断言在任意相同覆盖率下都更可靠。在 MINDS，原规则提高覆盖也增加了接受错误率。 |
+
+[214 早期 Select 分支的等覆盖复核](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-214-results#%E5%9B%BA%E5%AE%9A-95-%E6%8E%A5%E6%94%B6%E9%A2%84%E7%AE%97%E7%9A%84%E8%B7%AF%E7%94%B1%E7%BB%93%E8%AE%BA)显示 Select 分支的源域排序改善，但系统收益未证，保留 Stage1 路由参照。[复现与扩展指南](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/experiments/reproduce-and-extend.md)
+
+[主仓库中的源文档](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/wiki/reports/research-synthesis.md)
