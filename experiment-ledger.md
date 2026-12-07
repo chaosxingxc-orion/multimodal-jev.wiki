@@ -156,6 +156,6 @@ JEV-214 的[业务奖励后续方案](https://github.com/chaosxingxc-orion/multi
 
 ## JEV-218：基础模型四轮训练
 
-以 0.6B 基础模型的零步策略初始化，使用同一个新建的 Adam 连续训练四轮。固定六项损失系数、0.30 概率间隔与每卡 micro=128，以 217 同初始化的一轮末点为对照。第 4 轮末点在源 TRAIN 校准后统一评测 SLURP、MINDS、SIB-FLEURS。见 [JEV-218 台账](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/experiments/218-no-cf-four-epochs.md)。
+音文对齐版从 0.6B 基模型训练四轮，七项目标直接求和，两种局部 InfoNCE 温度均为 0.25。24 卡分桶与正式启动已验收；四个 checkpoint 分别评 SLURP、MINDS、SIB-FLEURS，本版不拟合 Harness 阈值。待验证：在相同采样人口、规约和训练预算下对照音文辅助项开关，分别报告真转写胜过最强负文本与最强负录音的比例，以及独立 TEST 上的 Choice 和 Select。[当前算法](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/anchor-partial-order) · [正式配置](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/configs/experiments/jev-218-transcript-alignment-v3-formal.json) · [启动验收](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/experiments/results/jev-218-transcript-alignment-v3-first-three.json)。
 
 [主仓库中的源文档](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/wiki/experiment-ledger.md)
