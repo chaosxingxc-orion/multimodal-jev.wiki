@@ -11,6 +11,7 @@ Jev 直接听取录音，依据业务提供的[语义规约](https://github.com/
 | 历史两阶段方案验证了哪些能力？ | [研究目标、算法与结论](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/research-synthesis) |
 | 改变候选的语义规约，能否改善判决？ | [SLURP 规约库](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/SLURP-68-source-cards) · [MINDS 固定权重换规约](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-212-HOLDOUT) |
 | 在意图之外，语音判决还迁移到了哪些任务？ | [话题分类与多义词判决](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-211#%E6%9C%AB%E7%82%B9%E8%AF%84%E6%B5%8B%E6%81%A2%E5%A4%8D%E4%B8%8E%E7%BB%93%E6%9E%9C) |
+| 偏序排序目标能否直接改善同任务 Select？ | [SLURP 上保留两项排序目标提高仅真规约通过率；MINDS 与 SIB 的迁移结果分列](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-224-select) |
 | 强化学习能否帮助 Harness 少转交正确结果？ | [已测接收与转交收益](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-206) |
 | 选对意图后，分数是否也稳定？ | [Choice 与 Select 的端点结论](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-214-results) |
 | 如何复核一个数字，或用同一工程研究新任务？ | [复现与扩展指南](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/experiments/reproduce-and-extend.md) · [配置契约](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/experiments/pipelines/README.md) |

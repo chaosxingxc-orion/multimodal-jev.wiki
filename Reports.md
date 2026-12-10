@@ -3,6 +3,8 @@
 
 当前训练配方见[222/223 工程与算法基线](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/class-mean-baseline)，两档的训练与 TEST 证据分别见 [222](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-222-post-update-mean-hidden) 和 [223](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-223-post-update-mean-hidden)。历史两阶段方法及其证据见[算法公式](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/two-stage-business-credit)与[研究综述](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/research-synthesis)。下表按可复用的结论索引独立报告，具体实验的策略、执行提交和评分收据从[实验台账](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/experiment-ledger)定位。
 
+[222 / 224：P90、P95 校准后的 Select 对照](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-224-select)区分了源域排序目标的合计贡献与迁移表现。
+
 | 研究结论 | 证据入口 |
 | --- | --- |
 | 同一模型在相同 SLURP 录音上的准确率受逐题候选影响，跨模型比较须固定菜单。 | [菜单回放、共同数据集与开源模型评测方案](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/external-jev-comparison) |
