@@ -5,6 +5,7 @@
 
 | 研究结论 | 证据入口 |
 | --- | --- |
+| 同一模型在相同 SLURP 录音上的准确率受逐题候选影响，跨模型比较须固定菜单。 | [菜单回放、共同数据集与开源模型评测方案](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/external-jev-comparison) |
 | 成员判据与邻类分界可以写成语义规约，在固定模型上改善新业务判决。 | [SLURP 68 类规约库](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/SLURP-68-source-cards) · [MINDS 留出验证](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-212-HOLDOUT) |
 | 排序、成员概率、接收阈值作用不同。共享单调校准可以改变概率刻度，但不能纠正排错。 | [概率接口与训练机制](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/knowledge-cards-probability-and-rl) · [校准与目标的数学诊断](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-210-stage2-decision) |
 | 同一两阶段端点从意图识别迁移到了话题分类和词义判决。 | [逐任务分母与结果](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-211#%E6%9C%AB%E7%82%B9%E8%AF%84%E6%B5%8B%E6%81%A2%E5%A4%8D%E4%B8%8E%E7%BB%93%E6%9E%9C) |
