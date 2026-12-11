@@ -20,7 +20,9 @@
 
 ## 实验队列
 
-[串行 Choice 决策链强化学习](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/datasets/MULTISTEP.md)以 teacher forcing 配合策略 rollout 和终局奖励。[业务执行 TRAIN](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/datasets/SERIAL-EXECUTION-TRAIN.md)已接入 3 段英语、2 段普通话及 15 条受控奖励路径，TEST 继续锁定。[STOP 两节点路由](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/datasets/SERIAL-TRAIN-AUDIT.md)单列 12,583 条。本次核验数据及奖励接口，尚无模型实验成绩。
+[SLURP 并行供给与组合 Select](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/datasets/PARALLEL-SELECT.md)已锁定 1,476／32／148 条训练来源、开发、测试发言。测试固定面板含 216 个真元素错配候选。一次提案与分步执行可用同一 harness 计分，尚无模型指标。
+
+[串行 Choice 决策链强化学习](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/datasets/MULTISTEP.md)以 teacher forcing 配合策略 rollout 和终局奖励。[SpokenFC 同源训练与主测试](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/datasets/SPOKENFC-CHAIN.md)锁定 3 段 Train-ID、9 段 Test-OOD 英语语音，每句有 2 项业务动作。分别支持 9、27 条受控回放。主指标以发言为单位，要求该句所有回放都正确。VoiceAgentBench 保留为外部试评，本次仅核验数据与评分规则。
 
 [多步动作试评](https://github.com/chaosxingxc-orion/multimodal-jev/blob/main/datasets/ACTION-ONLY.md)移除知识与状态查询。旧 26 条并行题含 22 段 SLURP 和 4 段 VoiceAgentBench；删去查询后旧规模集中可直接保留的多步路径为零。当前另取 4 条 VoiceAgentBench 官方录音投影出加购与结账的依赖，回执是受控回放。
 
