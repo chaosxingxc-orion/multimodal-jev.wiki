@@ -5,6 +5,8 @@
 
 [222 / 224：P90、P95 校准后的 Select 对照](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-224-select)区分了源域排序目标的合计贡献与迁移表现。
 
+[227 对 222：逐轮建库与负例配比](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/JEV-227-epoch-bank-results)报告四轮 Choice Top-1，并区分源域和迁移面板。
+
 | 研究结论 | 证据入口 |
 | --- | --- |
 | 同一模型在相同 SLURP 录音上的准确率受逐题候选影响，跨模型比较须固定菜单。 | [菜单回放、共同数据集与开源模型评测方案](https://github.com/chaosxingxc-orion/multimodal-jev/wiki/external-jev-comparison) |
